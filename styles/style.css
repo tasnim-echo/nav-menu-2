@@ -1,0 +1,124 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  background-color: rgb(50, 50, 50);
+  max-width: fit-content;
+  margin: 32px auto;
+  border-radius: 12px;
+}
+
+.menu-list {
+  display: flex;
+
+  gap: 44px;
+  padding: 20px 32px;
+}
+
+.mobile-data {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.nav-burger,
+.nav-close {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+/* Hide close icon at first */
+.nav-close {
+  opacity: 0;
+  pointer-events: none;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.nav-link {
+  font-size: 24px;
+  color: white;
+  font-weight: 500;
+}
+.dropdown-icon,
+.dropdown-link {
+  font-size: 22px;
+}
+
+.dropdown-icon {
+  color: rgb(8, 192, 8);
+}
+.dropdown-link {
+  color: white;
+  margin-left: 16px;
+}
+
+.dropdown-item {
+  position: relative;
+}
+.dropdown-menu,
+.dropdown_submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: rgb(30, 30, 30);
+  min-width: 230px;
+  padding: 18px 18px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+.dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dropdown_subitem {
+  position: relative;
+}
+.dropdown_subitem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 0;
+  left: -18px; /* to remove the padding which is coming from its parent */
+  right: -18px; /* to remove the padding which is coming from its parent */
+}
+.dropdown-item:hover > .dropdown-menu,
+.dropdown-menu:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-link {
+  cursor: pointer;
+}
