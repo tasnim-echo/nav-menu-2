@@ -13,6 +13,11 @@
   border-radius: 12px;
 }
 
+h1 {
+  color: white;
+  display: none;
+}
+
 .menu-list {
   display: flex;
 
@@ -25,6 +30,7 @@
   width: 40px;
   height: 40px;
   color: white;
+  display: none;
 }
 
 .nav-burger,
@@ -138,4 +144,71 @@ a {
   right: -20px; /* place line on the right edge */
   width: 2px; /* line thickness */
   background-color: rgba(255, 255, 255, 0.093);
+}
+
+/* mobile screen */
+@media (max-width: 768px) {
+  .nav {
+    width: 100%;
+    max-width: 100%;
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  /* Show burger */
+  .mobile-data {
+    display: block;
+  }
+
+  /* hide menu by default */
+  .nav-menu {
+    position: absolute;
+    top: 90px;
+    left: 0px;
+    width: 100%;
+    background: rgb(40, 40, 40);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-10px);
+    transition: all 0.5s ease-out;
+  }
+
+  /* show nav-menu */
+  .nav-menu.show-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Vertical menu */
+  .menu-list {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    display: none;
+    background: rgb(25, 25, 25);
+    margin-top: 10px;
+  }
+
+  .dropdown-item:hover > .dropdown-menu {
+    display: flex;
+  }
+  /*toggle burger and close */
+  .show-icon .nav-burger {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .show-icon .nav-close {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  h1 {
+    display: block;
+  }
 }
