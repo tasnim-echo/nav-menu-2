@@ -31,11 +31,13 @@ h1 {
   height: 40px;
   color: white;
   display: none;
+  align-items: center;
 }
 
 .nav-burger,
 .nav-close {
   position: absolute;
+  align-items: center;
   top: 0;
   left: 0;
   width: 100%;
@@ -45,9 +47,7 @@ h1 {
   align-items: center;
   font-size: 1.5rem;
   cursor: pointer;
-  transition:
-    opacity 0.3s ease-out,
-    transform 0.3s ease-out;
+  transition: all 0.3s ease-out;
 }
 
 /* Hide close icon at first */
@@ -72,6 +72,7 @@ a {
 .dropdown-icon,
 .dropdown-link {
   font-size: 22px;
+  padding: 8px;
 }
 
 .dropdown-icon {
@@ -95,9 +96,7 @@ a {
   border-radius: 4px;
   opacity: 0;
   pointer-events: none;
-  transition:
-    opacity 0.3s ease-out,
-    transform 0.3s ease-out;
+  transition: all 0.3s ease-out;
 }
 .dropdown-menu {
   display: flex;
@@ -133,7 +132,7 @@ a {
 }
 
 .nav-item {
-  position: relative; /* necessary for ::after */
+  position: relative;
 }
 
 .nav-item:not(:last-child)::after {
@@ -152,6 +151,7 @@ a {
     width: 100%;
     max-width: 100%;
     justify-content: space-between;
+    align-items: center;
     padding: 12px 20px;
   }
 
@@ -169,7 +169,7 @@ a {
     background: rgb(40, 40, 40);
     opacity: 0;
     visibility: hidden;
-    transform: translate(-10px);
+    transform: translateY(-100px);
     transition: all 0.5s ease-out;
   }
 
@@ -177,7 +177,7 @@ a {
   .nav-menu.show-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateY(10px);
   }
 
   /* Vertical menu */
@@ -189,8 +189,6 @@ a {
 
   .dropdown-menu {
     position: static;
-    opacity: 1;
-    pointer-events: auto;
     display: none;
     background: rgb(25, 25, 25);
     margin-top: 10px;
@@ -198,6 +196,9 @@ a {
 
   .dropdown-item:hover > .dropdown-menu {
     display: flex;
+  }
+  .dropdown_subitem:hover {
+    background-color: rgba(128, 128, 128, 0.134);
   }
   /*toggle burger and close */
   .show-icon .nav-burger {
